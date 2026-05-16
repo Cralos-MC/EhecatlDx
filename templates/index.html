@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EhecatlDx - Iniciar Sesión</title>
+    <!-- Conexión correcta al CSS de la carpeta static -->
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+
+    <div class="formulario">
+        <div class="logo-container">
+            <!-- Conexión correcta a la imagen de la carpeta static -->
+            <img src="{{ url_for('static', path='image_b1153c.png') }}" alt="Logo EhecatlDx">
+        </div>
+        <h1>EhecatlDx</h1>
+        
+        <form action="/upload.html" method="GET">
+            <div class="username">
+                <input type="text" required>
+                <span></span>
+                <label>Nombre de usuario</label>
+            </div>
+
+            <div class="username">
+                <input type="password" required>
+                <span></span>
+                <label>Contraseña</label>
+            </div>
+
+            <div class="recordar">
+                <a href="/recuperar.html" style="color: inherit; text-decoration: none;">¿Olvidaste tu contraseña?</a>
+            </div>
+            
+            <input type="submit" value="Ingresar">
+
+            <div class="registrarse">
+                ¿No tienes cuenta? <a href="/registro.html">Regístrate aquí</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

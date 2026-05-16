@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EhecatlDx - Historial Clínico</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 40px; display: flex; justify-content: center; }
+        .container { background-color: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); max-width: 1000px; width: 100%; }
+        h1 { color: #1b3b5a; margin-top: 0; font-size: 28px; }
+        .subtitle { color: #7f8c8d; font-size: 15px; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+        
+        /* Tabla estilizada */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; text-align: left; }
+        th { background-color: #1b3b5a; color: white; padding: 12px; font-size: 14px; text-transform: uppercase; }
+        td { padding: 12px; border-bottom: 1px solid #e0e0e0; font-size: 14px; color: #2c3e50; }
+        tr:hover { background-color: #f8f9fa; }
+        
+        /* Badges de colores para el diagnóstico */
+        .badge { padding: 5px 10px; border-radius: 15px; font-weight: bold; font-size: 12px; display: inline-block; }
+        .badge-normal { background-color: #d4edda; color: #155724; }
+        .badge-pneumonia { background-color: #f8d7da; color: #721c24; }
+        
+        .mini-thumbnail { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+        .btn-back { display: inline-block; margin-top: 25px; background-color: #1b3b5a; color: white; text-decoration: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; font-size: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.15); transition: background 0.3s; }
+        .btn-back:hover { background-color: #122b40; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Historial Clínico de Diagnósticos</h1>
+        <div class="subtitle">Registros persistentes en el sistema EhecatlDx</div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Folio</th>
+                    <th>Vista Previa</th>
+                    <th>Paciente</th>
+                    <th>Resultado IA</th>
+                    <th>Certeza</th>
+                    <th>Fecha de Registro</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if historial %}
+                    {% for item in historial %}
+                    <tr>
+                        <td><strong>#{{ item.id }}</strong></td>
+                        <td><img src="/{{ item.imagen_url }}" class="mini-thumbnail" alt="Miniatura"></td>
+                        <td>{{ item.paciente }}</td>
+                        <td>
+                            {% if item.resultado == "Normal" %}
+                            <span class="badge badge-normal">Normal</span>
+                            {% else %}
+                            <span class="badge badge-pneumonia">Posible Neumonía</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ item.certeza }}%</td>
+                        <td>{{ item.fecha }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center; color: #7f8c8d; padding: 30px;">
+                        No hay registros clínicos guardados en el sistema actualmente.
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <a href="/upload" class="btn-back">← Volver al Panel de Análisis</a>
+    </div>
+</body>
+</html>

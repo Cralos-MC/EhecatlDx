@@ -1,0 +1,11 @@
+# Bases de datos locales
+*.db
+
+# Archivos temporales de imágenes
+static/temp_*
+
+# Archivos de caché de Python
+__pycache__/
+
+# Modelo de IA (muy pesado para GitHub, se debe enlazar en el README)
+modelo_neumonia.h5

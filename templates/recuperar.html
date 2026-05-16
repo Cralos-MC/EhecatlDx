@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EhecatlDx - Recuperar Contraseña</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+
+    <div class="formulario">
+        <div class="logo-container">
+            <img src="{{ url_for('static', path='image_b1153c.png') }}" alt="Logo EhecatlDx">
+        </div>
+        <h1>Recuperar</h1>
+        
+        <form action="/">
+            <p class="info-text">Ingresa tu correo para recibir un enlace de recuperación.</p>
+            
+            <div class="username">
+                <input type="email" required>
+                <span></span>
+                <label>Correo Electrónico</label>
+            </div>
+
+            <input type="submit" value="Enviar enlace">
+
+            <div class="registrarse">
+                <a href="/">Volver al inicio</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

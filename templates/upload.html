@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EhecatlDx - Análisis de Radiografías</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+    <style>
+        /* Pequeños ajustes extra para adaptar el botón de archivo y los resultados a tus clases originales */
+        .file-upload-group {
+            margin: 25px 0;
+            text-align: left;
+        }
+        .file-upload-group label {
+            color: #666;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .file-upload-group input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px dashed #cccccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .resultado-ia {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            font-size: 14px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .preview-ia {
+            margin-top: 15px;
+            text-align: center;
+        }
+        .preview-ia img {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .sub-titulo {
+            text-align: center;
+            color: #777;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="formulario">
+        <div class="logo-container">
+            <img src="{{ url_for('static', path='image_b1153c.png') }}" alt="Logo EhecatlDx">
+        </div>
+        <h1>EhecatlDx</h1>
+        <div class="sub-titulo">Módulo de Diagnóstico Automatizado</div>
+        
+        <form action="/analizar" method="POST" enctype="multipart/form-data">
+
+            <div style="margin-bottom: 15px; text-align: left;">
+                <label for="nombre_paciente" style="font-weight: bold; color: #2c3e50; display: block; margin-bottom: 5px;">Nombre del Paciente:</label>
+                <input type="text" id="nombre_paciente" name="nombre_paciente" placeholder="Ej. Juan Pérez" required 
+                style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+            </div>
+            
+            <div class="file-upload-group">
+                <label>Seleccione la radiografía de tórax del paciente:</label>
+                <input type="file" name="file" accept="image/*" required>
+            </div>
+
+            <input type="submit" value="Iniciar Análisis Médico">
+
+            {% if prediccion %}
+                <div class="resultado-ia" style="background-color: {{ color }};">
+                    {{ prediccion }}
+                </div>
+                <div class="preview-ia">
+                    <img src="{{ imagen_url }}" alt="Estudio Analizado">
+                </div>
+            {% endif %}
+
+            <div class="registrarse">
+                <a href="/">Cerrar Sesión Clínica</a>
+                <a href="/historial" style="display: block; margin-top: 15px; color: #1b3b5a; text-decoration: none; font-weight: bold; font-size: 14px;"> Ver Historial Clínico de Pacientes
+</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
